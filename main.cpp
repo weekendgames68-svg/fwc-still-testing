@@ -92,10 +92,10 @@ class $modify(FwcPauseLayer, PauseLayer) {
             menu->updateLayout();
         } else {
             auto winSize = CCDirector::sharedDirector()->getWinSize();
-            auto menu = CCMenu::create();
-            menu->setPosition({winSize.width - 50.f, 40.f});
-            menu->addChild(btn);
-            this->addChild(menu);
+            auto fallbackMenu = CCMenu::create();
+            fallbackMenu->setPosition({winSize.width - 50.f, 40.f});
+            fallbackMenu->addChild(btn);
+            this->addChild(fallbackMenu);
         }
     }
 };
