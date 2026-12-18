@@ -316,6 +316,8 @@ void Session::updateHud() {
 void Session::tick(PlayLayer* pl, std::function<void()> stepOnce) {
     backend.pl = pl;
     backend.stepFn = std::move(stepOnce);
+    updateHud();
+    log::info("tick: progress={}", pl->m_gameState.m_currentProgress);
     auto t0 = Clock::now();
     for (;;) {
         bool done = engine->pump(backend, 300);
